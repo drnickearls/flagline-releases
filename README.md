@@ -4,8 +4,14 @@ Interoffice messaging for Windows PCs. Every workstation has a name and can join
 send to one workstation, a group, or **Everyone**. No server: PCs on the office network
 find each other automatically.
 
-This repository holds the public downloads. Get the latest `Flagline.exe` from
+This repository holds the public downloads. Get the latest files from
 **[Releases](../../releases/latest)**, or see the website: https://drnickearls.github.io/flagline-releases/
+
+| File | What it's for |
+| --- | --- |
+| `Flagline-Setup.exe` | Installing on a new PC. Run it once as administrator. |
+| `Flagline.exe` + `version.txt` | The shared folder. Copy them there to update every PC. |
+| `firewall.bat` | Only for installing without the installer. |
 
 ![Flagline sticky notes on a desktop](images/flagline-popups.png)
 
@@ -21,17 +27,31 @@ This repository holds the public downloads. Get the latest `Flagline.exe` from
 
 ## Install on a PC
 
-1. Download `Flagline.exe` and `firewall.bat` from the latest release and put both in the same
-   folder that the PC's user can write to, e.g. `C:\Flagline\`. (Not `C:\Program Files`:
-   automatic updates need to replace the file.)
-2. Right-click `firewall.bat` → **Run as administrator** (once per PC). It lets Flagline accept
-   traffic only from the local office network. If Windows Firewall still asks the first time
-   Flagline runs, answer it, then run `firewall.bat` again.
-3. Run `Flagline.exe` and open **⚙ Settings**: set the workstation name, its groups, the shared
-   folder (e.g. `\\server\share\Flagline`) and the **Office key**. Use the same office key on
-   every PC.
+1. Download `Flagline-Setup.exe` from the latest release, right-click it → **Run as
+   administrator** (once per PC). It installs Flagline to `C:\Program Files\Flagline`, adds
+   firewall rules that only let in traffic from the office network, adds a Start menu shortcut
+   and an entry in **Installed apps**, then starts Flagline.
+2. Open **⚙ Settings**: set the workstation name, its groups, the shared folder
+   (e.g. `\\server\share\Flagline`) and the **Office key**. Use the same office key on every PC.
 
-Flagline starts with Windows and sits in the system tray.
+Flagline starts with Windows and sits in the system tray. Normal users can update the install
+folder, so updates from the shared folder keep working without an administrator.
+
+**Uninstall:** Settings → Apps → Installed apps → **Flagline** → Uninstall. It removes the
+program, its firewall rules and its start-up entry, and asks whether to also delete that user's
+history and settings.
+
+**Without the installer:** put `Flagline.exe` and `firewall.bat` in the same folder the PC's
+user can write to (e.g. `C:\Flagline\`), right-click `firewall.bat` → **Run as administrator**
+once, then run `Flagline.exe` and set it up as in step 2.
+
+## The shared folder
+
+The **Shared folder** setting points every PC at one ordinary Windows network folder. Everyone
+needs read access; only admins should be able to write to it, because every PC runs the
+`Flagline.exe` it finds there. It holds `Flagline.exe` and `version.txt` (updates) and
+`quick_messages.txt` (the office's quick buttons). PCs check it at start-up and every hour.
+Messaging doesn't depend on it: messages go straight from PC to PC.
 
 ### Choosing the office key
 

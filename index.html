@@ -39,8 +39,9 @@
 
   <h2>Download</h2>
   <p>For Windows 10 and 11. This link always gives the newest version.</p>
-  <p><a class="download" href="https://github.com/drnickearls/flagline-releases/releases/latest/download/Flagline.exe">Download Flagline.exe</a></p>
-  <p>Also get <a href="https://github.com/drnickearls/flagline-releases/releases/latest/download/firewall.bat">firewall.bat</a> for the one-time firewall setup. Windows may say it protected your PC: choose <strong>More info</strong>, then <strong>Run anyway</strong>. Earlier versions are on the <a href="https://github.com/drnickearls/flagline-releases/releases">releases page</a>.</p>
+  <p><a class="download" href="https://github.com/drnickearls/flagline-releases/releases/latest/download/Flagline-Setup.exe">Download Flagline-Setup.exe</a></p>
+  <p>The installer, for setting up a new PC. Windows may say it protected your PC: choose <strong>More info</strong>, then <strong>Run anyway</strong>.</p>
+  <p>For the shared folder (office updates): <a href="https://github.com/drnickearls/flagline-releases/releases/latest/download/Flagline.exe">Flagline.exe</a> and <a href="https://github.com/drnickearls/flagline-releases/releases/latest/download/version.txt">version.txt</a>. Only for installing without the installer: <a href="https://github.com/drnickearls/flagline-releases/releases/latest/download/firewall.bat">firewall.bat</a>. Earlier versions are on the <a href="https://github.com/drnickearls/flagline-releases/releases">releases page</a>.</p>
 
   <h2>What it does</h2>
   <figure>
@@ -68,17 +69,25 @@
 
   <h2>Install</h2>
   <ol>
-    <li>Put <code>Flagline.exe</code> and <code>firewall.bat</code> in a folder the PC's user can write to, such as <code>C:\Flagline\</code>. Not Program Files, because updates need to replace the file.</li>
-    <li>Right-click <code>firewall.bat</code> and choose <strong>Run as administrator</strong>, once per PC. It lets Flagline accept traffic only from the office network.</li>
-    <li>Run Flagline and open <strong>⚙ Settings</strong>. Set the workstation name, its groups, the shared folder (for example <code>\\server\share\Flagline</code>) and the <strong>office key</strong>. Use the same office key on every PC.</li>
+    <li>Download <code>Flagline-Setup.exe</code>, right-click it and choose <strong>Run as administrator</strong>, once per PC. It installs Flagline, adds firewall rules that only let in traffic from the office network, adds a Start menu shortcut and an entry in Installed apps, then starts Flagline.</li>
+    <li>Open <strong>⚙ Settings</strong>. Set the workstation name, its groups, the shared folder (for example <code>\\server\share\Flagline</code>) and the <strong>office key</strong>. Use the same office key on every PC.</li>
   </ol>
-  <p>Flagline starts with Windows and sits in the system tray.</p>
+  <p>Flagline starts with Windows and sits in the system tray. Normal users can update the install folder, so updates from the shared folder keep working without an administrator.</p>
+  <p><strong>Uninstall:</strong> Settings, Apps, Installed apps, Flagline, Uninstall. It removes the program, its firewall rules and its start-up entry, and asks whether to also delete that user's history and settings.</p>
+
+  <h2>The shared folder</h2>
+  <p>The <strong>Shared folder</strong> setting points every PC at one ordinary Windows network folder, such as <code>\\server\share\Flagline</code>. Everyone needs to be able to read it, and only admins should be able to write to it, because every PC runs the <code>Flagline.exe</code> it finds there.</p>
+  <ul>
+    <li>It holds <code>Flagline.exe</code> and <code>version.txt</code> (updates) and <code>quick_messages.txt</code> (the office's quick buttons, one per line).</li>
+    <li>Each PC checks it when Flagline starts and every hour.</li>
+    <li>Messaging doesn't depend on it: messages go straight from PC to PC, and if the folder can't be reached, Flagline keeps working and simply doesn't update until it's back.</li>
+  </ul>
 
   <h2>The office key</h2>
   <p>The office key encrypts everything Flagline sends and the history on each PC. Use at least 16 characters, ideally 4 or 5 random words. Don't use a name, a birthday, the office name, or a password used anywhere else. Share it in person, and change it on every PC when someone who knew it leaves. Without one, Flagline uses a default key that is publicly known, so always set your own.</p>
 
   <h2>Updates</h2>
-  <p>Copy the new <code>Flagline.exe</code> and <code>version.txt</code> from a release into the shared folder. Each PC checks when it starts and every hour, then updates and restarts itself. Open notes and waiting messages are kept.</p>
+  <p>Copy the new <code>Flagline.exe</code> and <code>version.txt</code> from a release into the shared folder. Each PC checks when it starts and every hour, then updates and restarts itself. Open notes and waiting messages are kept. <code>Flagline-Setup.exe</code> is only for new PCs.</p>
 
   <h2>Privacy</h2>
   <p>Flagline only talks to other Flagline PCs on the office network. It sends nothing to the internet and has no accounts, tracking or analytics. Traffic is encrypted with AES-256 using the office key, and each PC's 90-day history is encrypted on disk.</p>
