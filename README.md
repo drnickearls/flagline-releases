@@ -22,6 +22,8 @@ This repository holds the public downloads. Get the latest files from
 * **⚑ Urgent** messages appear big and red in the middle of the screen with a flashing border.
 * **💬 Chat** windows for a quick back-and-forth.
 * **🔒 Hidden details**: the note shows only the message; the details appear when it's clicked.
+* **📎 Files**: send photos, scans, PDFs or any file (up to 25 MB) with a message; the file name
+  and preview stay hidden until clicked.
 * Quick-message buttons, groups, Do not disturb, and messages that wait for a PC that's off.
 * Traffic on the network and each PC's 90-day history are encrypted with the office key.
 
